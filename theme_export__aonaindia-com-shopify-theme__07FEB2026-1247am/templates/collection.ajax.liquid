@@ -1,0 +1,6 @@
+{% layout none %}
+{%- paginate collection.products by 12 -%}
+  {%- for product in collection.products -%}
+    {% render 'crimson-card', product: product, show_vendor: true, show_rating: true, show_quick_add: true %}
+  {%- endfor -%}
+{%- endpaginate -%}

@@ -1,0 +1,93 @@
+{% comment %}
+  Home Decor - Shop by Room
+{% endcomment %}
+
+<section class="home-section shop-by-room">
+  <div class="home-section__header">
+    <h2>{{ section.settings.title }}</h2>
+    {% if section.settings.subtitle != blank %}
+      <p>{{ section.settings.subtitle }}</p>
+    {% endif %}
+  </div>
+
+  <div class="room-grid">
+    {% for block in section.blocks %}
+      <a class="room-card" href="{{ block.settings.link | default: '#' }}" {{ block.shopify_attributes }}>
+        <div class="room-card__image">
+          {% if block.settings.image != blank %}
+            {{ block.settings.image | image_url: width: 600 | image_tag: loading: 'lazy', alt: block.settings.title }}
+          {% else %}
+            {{ 'collection-1' | placeholder_svg_tag: 'room-card__placeholder' }}
+          {% endif %}
+        </div>
+        <div class="room-card__content">
+          <span class="room-card__title">{{ block.settings.title }}</span>
+          {% if block.settings.description != blank %}
+            <span class="room-card__subtitle">{{ block.settings.description }}</span>
+          {% endif %}
+        </div>
+      </a>
+    {% endfor %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Shop by Room",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "Shop by Room"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "Subtitle",
+      "default": "Curated decor stories for every corner of your home."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "room",
+      "name": "Room",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Living Room"
+        },
+        {
+          "type": "text",
+          "id": "description",
+          "label": "Description",
+          "default": "Warm brass accents"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Shop by Room",
+      "blocks": [
+        { "type": "room", "settings": { "title": "Living Room" } },
+        { "type": "room", "settings": { "title": "Dining" } },
+        { "type": "room", "settings": { "title": "Bedroom" } },
+        { "type": "room", "settings": { "title": "Entryway" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

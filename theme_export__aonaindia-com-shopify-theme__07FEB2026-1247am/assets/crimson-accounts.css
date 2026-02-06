@@ -199,6 +199,162 @@
   letter-spacing: 1px;
 }
 
+/* =====================================================
+   ACCOUNT DASHBOARD
+   ===================================================== */
+
+.account-dashboard {
+  background: var(--grey-light);
+  min-height: 100vh;
+  padding: 24px 16px 80px;
+}
+
+.account-hero {
+  background: var(--white);
+  border-radius: var(--radius);
+  padding: 20px;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 16px;
+  align-items: center;
+  box-shadow: var(--shadow);
+}
+
+.account-hero__avatar {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: rgba(169, 29, 29, 0.12);
+  color: var(--crimson-primary);
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.account-hero__title {
+  font-family: var(--font-heading);
+  font-size: 20px;
+  margin: 0 0 4px;
+}
+
+.account-hero__subtitle {
+  color: var(--grey-dark);
+  font-size: 13px;
+}
+
+.account-hero__cta {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--crimson-primary);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.account-grid {
+  margin-top: 20px;
+  display: grid;
+  gap: 16px;
+}
+
+.account-card {
+  background: var(--white);
+  border-radius: var(--radius);
+  padding: 20px;
+  box-shadow: var(--shadow);
+}
+
+.account-card__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.account-card__header h2 {
+  font-size: 16px;
+  margin: 0;
+}
+
+.account-card__link {
+  font-size: 12px;
+  color: var(--crimson-primary);
+  font-weight: 600;
+}
+
+.account-orders {
+  display: grid;
+  gap: 12px;
+}
+
+.account-order-card {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  background: var(--grey-light);
+}
+
+.account-order-card__label {
+  font-weight: 600;
+  display: block;
+}
+
+.account-order-card__date {
+  font-size: 12px;
+  color: var(--grey-dark);
+}
+
+.account-order-card__meta {
+  text-align: right;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 12px;
+  color: var(--grey-dark);
+}
+
+.account-address {
+  display: grid;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--grey-dark);
+}
+
+.account-address__name {
+  font-weight: 600;
+  color: var(--black);
+}
+
+.account-empty {
+  display: grid;
+  gap: 12px;
+  color: var(--grey-dark);
+  font-size: 13px;
+}
+
+.account-actions {
+  margin-top: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.account-action {
+  background: var(--white);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  font-weight: 600;
+  box-shadow: var(--shadow);
+}
+
+.account-action--danger {
+  color: var(--crimson-primary);
+}
+
 /* Form Styles */
 .login-form {
   display: flex;

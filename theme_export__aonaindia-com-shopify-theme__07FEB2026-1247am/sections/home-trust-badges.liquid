@@ -1,0 +1,83 @@
+{% comment %}
+  Home Decor - Trust Badges
+{% endcomment %}
+
+<section class="home-section trust-badges">
+  <div class="home-section__header">
+    <h2>{{ section.settings.title }}</h2>
+    {% if section.settings.subtitle != blank %}
+      <p>{{ section.settings.subtitle }}</p>
+    {% endif %}
+  </div>
+
+  <div class="trust-badges-row">
+    {% for block in section.blocks %}
+      <div class="trust-badge" {{ block.shopify_attributes }}>
+        {% if block.settings.icon != blank %}
+          {{ block.settings.icon | image_url: width: 80 | image_tag: loading: 'lazy', alt: block.settings.title }}
+        {% else %}
+          <span class="trust-badge__icon">✔</span>
+        {% endif %}
+        <div>
+          <h3>{{ block.settings.title }}</h3>
+          <p>{{ block.settings.text }}</p>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Trust Badges",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "Why Shop with Aona"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "Subtitle",
+      "default": "Authenticity and care in every order."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "badge",
+      "name": "Badge",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "icon",
+          "label": "Icon"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Secure Checkout"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text",
+          "default": "Encrypted payments with trusted gateways."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Trust Badges",
+      "blocks": [
+        { "type": "badge", "settings": { "title": "Secure Checkout" } },
+        { "type": "badge", "settings": { "title": "Artisan Made" } },
+        { "type": "badge", "settings": { "title": "Fast Shipping" } }
+      ]
+    }
+  ]
+}
+{% endschema %}
