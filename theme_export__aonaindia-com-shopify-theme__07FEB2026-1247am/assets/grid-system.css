@@ -1,0 +1,886 @@
+/* ============================================
+   AONA INDIA - Universal Product Grid System
+   Crimson Card Design with Infinite Scroll
+   ============================================ */
+
+/* ============================================
+   CSS Variables
+   ============================================ */
+:root {
+  --crimson-deep: #A91D1D;
+  --crimson-royal: #880015;
+  --crimson-light: #FFE8E8;
+  --gold-accent: #D4AF37;
+  --white: #FFFFFF;
+  --grey-bg: #F9F9F9;
+  --grey-light: #F5F5F6;
+  --text-dark: #1A1A1A;
+  --text-grey: #666666;
+  --text-muted: #999999;
+  
+  /* Grid Settings */
+  --grid-gutter-mobile: 8px;
+  --grid-gutter-desktop: 16px;
+  --card-radius: 12px;
+  --card-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+  --card-shadow-hover: 0 8px 24px rgba(0, 0, 0, 0.12);
+  
+  /* Aspect Ratios */
+  --aspect-product: 133.33%; /* 3:4 ratio */
+}
+
+/* ============================================
+   Universal Product Grid
+   ============================================ */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--grid-gutter-mobile);
+  padding: var(--grid-gutter-mobile);
+  background: var(--grey-light);
+}
+
+/* Desktop: 4 columns */
+@media (min-width: 768px) {
+  .product-grid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--grid-gutter-desktop);
+    padding: var(--grid-gutter-desktop);
+  }
+}
+
+/* Large Desktop: 5 columns */
+@media (min-width: 1200px) {
+  .product-grid {
+    grid-template-columns: repeat(5, 1fr);
+  }
+}
+
+/* Grid Container with infinite scroll */
+.product-grid-container {
+  position: relative;
+}
+
+.product-grid-container.loading::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 100px;
+  background: linear-gradient(to top, var(--grey-light), transparent);
+  pointer-events: none;
+}
+
+/* ============================================
+   Crimson Product Card
+   ============================================ */
+.crimson-card {
+  background: var(--white);
+  border-radius: var(--card-radius);
+  overflow: hidden;
+  box-shadow: var(--card-shadow);
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+/* Desktop Hover Effect */
+@media (min-width: 768px) {
+  .crimson-card:hover {
+    box-shadow: var(--card-shadow-hover);
+    transform: translateY(-4px);
+  }
+  
+  .crimson-card:hover .crimson-card__image img {
+    transform: scale(1.05);
+  }
+  
+  .crimson-card:hover .crimson-card__quick-add {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Mobile Scroll Shadow Effect */
+@media (max-width: 767px) {
+  .crimson-card.in-view {
+    box-shadow: var(--card-shadow-hover);
+  }
+}
+
+/* ============================================
+   Card Image Container
+   ============================================ */
+.crimson-card__image {
+  position: relative;
+  padding-top: var(--aspect-product); /* 3:4 aspect ratio */
+  overflow: hidden;
+  border-radius: var(--card-radius) var(--card-radius) 0 0;
+}
+
+.crimson-card__image img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+/* ============================================
+   Floating Wishlist Heart
+   ============================================ */
+.crimson-card__wishlist {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 32px;
+  height: 32px;
+  background: var(--white);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  cursor: pointer;
+  z-index: 10;
+  transition: all 0.3s ease;
+  border: none;
+}
+
+.crimson-card__wishlist:hover {
+  transform: scale(1.1);
+}
+
+.crimson-card__wishlist svg {
+  width: 18px;
+  height: 18px;
+  stroke: var(--text-grey);
+  fill: transparent;
+  transition: all 0.3s ease;
+}
+
+.crimson-card__wishlist.active svg {
+  stroke: var(--crimson-deep);
+  fill: var(--crimson-deep);
+  animation: heartPop 0.4s ease;
+}
+
+@keyframes heartPop {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.3); }
+  100% { transform: scale(1); }
+}
+
+/* ============================================
+   Product Badges
+   ============================================ */
+.crimson-card__badges {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  z-index: 5;
+}
+
+.crimson-badge {
+  display: inline-block;
+  padding: 4px 8px;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  border-radius: 4px;
+}
+
+.crimson-badge--new {
+  background: var(--crimson-royal);
+  color: var(--white);
+}
+
+.crimson-badge--handcrafted {
+  background: var(--gold-accent);
+  color: var(--text-dark);
+}
+
+.crimson-badge--sale {
+  background: var(--crimson-deep);
+  color: var(--white);
+}
+
+.crimson-badge--trending {
+  background: linear-gradient(135deg, var(--crimson-royal), var(--crimson-deep));
+  color: var(--white);
+}
+
+.crimson-badge--express {
+  background: #00A876;
+  color: var(--white);
+}
+
+/* ============================================
+   Rating Pill
+   ============================================ */
+.crimson-card__rating {
+  position: absolute;
+  bottom: 10px;
+  left: 10px;
+  background: rgba(255, 255, 255, 0.95);
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+}
+
+.crimson-card__rating svg {
+  width: 12px;
+  height: 12px;
+  fill: var(--gold-accent);
+}
+
+.crimson-card__rating span {
+  color: var(--text-dark);
+}
+
+.crimson-card__rating small {
+  color: var(--text-muted);
+  font-weight: 400;
+}
+
+/* ============================================
+   Quick Add Button (Desktop)
+   ============================================ */
+.crimson-card__quick-add {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: var(--crimson-royal);
+  color: var(--white);
+  padding: 12px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  text-align: center;
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(100%);
+  transition: all 0.3s ease;
+  border: none;
+}
+
+.crimson-card__quick-add:hover {
+  background: var(--crimson-deep);
+}
+
+/* Hide on mobile */
+@media (max-width: 767px) {
+  .crimson-card__quick-add {
+    display: none;
+  }
+}
+
+/* ============================================
+   Card Content / Details
+   ============================================ */
+.crimson-card__content {
+  padding: 12px;
+}
+
+.crimson-card__brand {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: var(--text-grey);
+  margin-bottom: 4px;
+}
+
+.crimson-card__title {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-dark);
+  line-height: 1.4;
+  margin-bottom: 8px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-transform: capitalize;
+}
+
+.crimson-card__price {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.crimson-card__price-current {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--crimson-deep);
+}
+
+.crimson-card__price-original {
+  font-size: 12px;
+  color: var(--text-muted);
+  text-decoration: line-through;
+}
+
+.crimson-card__price-discount {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--crimson-royal);
+  background: var(--crimson-light);
+  padding: 2px 6px;
+  border-radius: 3px;
+}
+
+/* ============================================
+   Load More / Infinite Scroll
+   ============================================ */
+.load-more-container {
+  padding: 24px 16px;
+  text-align: center;
+  background: var(--grey-light);
+}
+
+.load-more-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 40px;
+  background: var(--white);
+  border: 2px solid var(--crimson-royal);
+  color: var(--crimson-royal);
+  font-size: 14px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.load-more-btn:hover {
+  background: var(--crimson-royal);
+  color: var(--white);
+}
+
+.load-more-btn.loading {
+  pointer-events: none;
+  opacity: 0.7;
+}
+
+.load-more-btn .spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid currentColor;
+  border-top-color: transparent;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  display: none;
+}
+
+.load-more-btn.loading .spinner {
+  display: block;
+}
+
+.load-more-btn.loading .btn-text {
+  display: none;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Infinite Scroll Trigger */
+.infinite-scroll-trigger {
+  height: 1px;
+  width: 100%;
+}
+
+/* Loading Skeleton */
+.product-skeleton {
+  background: var(--white);
+  border-radius: var(--card-radius);
+  overflow: hidden;
+}
+
+.product-skeleton__image {
+  padding-top: var(--aspect-product);
+  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+.product-skeleton__content {
+  padding: 12px;
+}
+
+.product-skeleton__line {
+  height: 12px;
+  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: 4px;
+  margin-bottom: 8px;
+}
+
+.product-skeleton__line--short {
+  width: 60%;
+}
+
+.product-skeleton__line--medium {
+  width: 80%;
+}
+
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* ============================================
+   Mobile Filter Slide-out
+   ============================================ */
+.filter-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 9998;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s ease;
+}
+
+.filter-overlay.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.filter-panel {
+  position: fixed;
+  top: 0;
+  right: -100%;
+  width: 85%;
+  max-width: 360px;
+  height: 100%;
+  background: var(--white);
+  z-index: 9999;
+  transition: right 0.3s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.filter-panel.active {
+  right: 0;
+}
+
+.filter-panel__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px;
+  border-bottom: 1px solid #eee;
+}
+
+.filter-panel__title {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text-dark);
+}
+
+.filter-panel__close {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.filter-panel__close svg {
+  width: 24px;
+  height: 24px;
+  stroke: var(--text-dark);
+}
+
+.filter-panel__body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px;
+}
+
+.filter-section {
+  margin-bottom: 24px;
+}
+
+.filter-section__title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-dark);
+  margin-bottom: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Crimson Toggle Switches */
+.filter-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 0;
+  border-bottom: 1px solid #f0f0f0;
+  cursor: pointer;
+}
+
+.filter-toggle__label {
+  font-size: 14px;
+  color: var(--text-dark);
+}
+
+.filter-toggle__switch {
+  width: 44px;
+  height: 24px;
+  background: #ddd;
+  border-radius: 12px;
+  position: relative;
+  transition: background 0.3s ease;
+}
+
+.filter-toggle__switch::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 20px;
+  height: 20px;
+  background: var(--white);
+  border-radius: 50%;
+  transition: transform 0.3s ease;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+.filter-toggle.active .filter-toggle__switch {
+  background: var(--crimson-royal);
+}
+
+.filter-toggle.active .filter-toggle__switch::after {
+  transform: translateX(20px);
+}
+
+/* Price Range Slider */
+.price-range {
+  padding: 16px 0;
+}
+
+.price-range__inputs {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.price-range__input {
+  flex: 1;
+  padding: 10px 12px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 14px;
+  text-align: center;
+}
+
+.price-range__input:focus {
+  border-color: var(--crimson-royal);
+  outline: none;
+}
+
+.price-range__slider {
+  position: relative;
+  height: 4px;
+  background: #ddd;
+  border-radius: 2px;
+}
+
+.price-range__slider-fill {
+  position: absolute;
+  height: 100%;
+  background: var(--crimson-royal);
+  border-radius: 2px;
+}
+
+/* Category Chips */
+.filter-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.filter-chip {
+  padding: 8px 16px;
+  background: var(--grey-light);
+  border: 1px solid #ddd;
+  border-radius: 20px;
+  font-size: 13px;
+  color: var(--text-dark);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.filter-chip.active {
+  background: var(--crimson-light);
+  border-color: var(--crimson-royal);
+  color: var(--crimson-royal);
+}
+
+/* Filter Footer */
+.filter-panel__footer {
+  display: flex;
+  gap: 12px;
+  padding: 16px;
+  border-top: 1px solid #eee;
+}
+
+.filter-btn {
+  flex: 1;
+  padding: 14px;
+  font-size: 14px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.filter-btn--clear {
+  background: var(--white);
+  border: 2px solid var(--crimson-royal);
+  color: var(--crimson-royal);
+}
+
+.filter-btn--apply {
+  background: var(--crimson-royal);
+  border: 2px solid var(--crimson-royal);
+  color: var(--white);
+}
+
+.filter-btn--apply:hover {
+  background: var(--crimson-deep);
+}
+
+/* ============================================
+   No Results Page
+   ============================================ */
+.no-results {
+  padding: 40px 16px;
+  text-align: center;
+  background: var(--white);
+}
+
+.no-results__icon {
+  width: 80px;
+  height: 80px;
+  margin: 0 auto 16px;
+  background: var(--grey-light);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.no-results__icon svg {
+  width: 40px;
+  height: 40px;
+  stroke: var(--text-muted);
+}
+
+.no-results__title {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text-dark);
+  margin-bottom: 8px;
+}
+
+.no-results__text {
+  font-size: 14px;
+  color: var(--text-grey);
+  margin-bottom: 24px;
+}
+
+.no-results__trending {
+  text-align: left;
+  margin-top: 32px;
+}
+
+.no-results__trending-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-dark);
+  margin-bottom: 16px;
+  padding-left: 8px;
+}
+
+/* Trending Products Horizontal Scroll */
+.trending-scroll {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  padding: 8px;
+}
+
+.trending-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.trending-scroll .crimson-card {
+  min-width: 160px;
+  max-width: 160px;
+  scroll-snap-align: start;
+}
+
+/* ============================================
+   Sort & Filter Bar
+   ============================================ */
+.sort-filter-bar {
+  display: flex;
+  background: var(--white);
+  border-bottom: 1px solid #eee;
+  position: sticky;
+  top: 56px;
+  z-index: 100;
+}
+
+.sort-filter-bar__btn {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 12px;
+  background: none;
+  border: none;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-dark);
+  cursor: pointer;
+  border-right: 1px solid #eee;
+}
+
+.sort-filter-bar__btn:last-child {
+  border-right: none;
+}
+
+.sort-filter-bar__btn svg {
+  width: 16px;
+  height: 16px;
+}
+
+.sort-filter-bar__btn.active {
+  color: var(--crimson-royal);
+}
+
+/* Results Count */
+.results-count {
+  padding: 12px 16px;
+  background: var(--grey-light);
+  font-size: 13px;
+  color: var(--text-grey);
+}
+
+.results-count strong {
+  color: var(--text-dark);
+}
+
+/* ============================================
+   Collection Header
+   ============================================ */
+.collection-header {
+  background: linear-gradient(135deg, var(--crimson-royal), var(--crimson-deep));
+  color: var(--white);
+  padding: 24px 16px;
+  text-align: center;
+}
+
+.collection-header__title {
+  font-family: 'Playfair Display', serif;
+  font-size: 28px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.collection-header__desc {
+  font-size: 14px;
+  opacity: 0.9;
+}
+
+/* ============================================
+   Active Filter Tags
+   ============================================ */
+.active-filters {
+  display: flex;
+  gap: 8px;
+  padding: 12px 16px;
+  background: var(--white);
+  overflow-x: auto;
+  border-bottom: 1px solid #eee;
+}
+
+.active-filters::-webkit-scrollbar {
+  display: none;
+}
+
+.active-filter-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  background: var(--crimson-light);
+  border-radius: 20px;
+  font-size: 12px;
+  color: var(--crimson-royal);
+  white-space: nowrap;
+}
+
+.active-filter-tag__remove {
+  width: 16px;
+  height: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--crimson-royal);
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.active-filter-tag__remove svg {
+  width: 10px;
+  height: 10px;
+  stroke: var(--white);
+}
+
+.clear-all-filters {
+  padding: 6px 12px;
+  background: none;
+  border: 1px dashed var(--crimson-royal);
+  border-radius: 20px;
+  font-size: 12px;
+  color: var(--crimson-royal);
+  cursor: pointer;
+  white-space: nowrap;
+}
