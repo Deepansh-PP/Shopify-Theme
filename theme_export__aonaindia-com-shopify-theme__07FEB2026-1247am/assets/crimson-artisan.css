@@ -1204,35 +1204,35 @@
    ============================================ */
 
 .curved-16 {
-  border-radius: var(--radius-lg) !important;
+  border-radius: var(--radius-lg);
 }
 
 .curved-12 {
-  border-radius: var(--radius-md) !important;
+  border-radius: var(--radius-md);
 }
 
 .hand-drawn-border {
-  border: 2px dashed var(--terracotta) !important;
+  border: 2px dashed var(--terracotta);
 }
 
 .text-crimson {
-  color: var(--crimson-deep) !important;
+  color: var(--crimson-deep);
 }
 
 .bg-crimson {
-  background-color: var(--crimson-deep) !important;
+  background-color: var(--crimson-deep);
 }
 
 .text-gold {
-  color: var(--gold-muted) !important;
+  color: var(--gold-muted);
 }
 
 .shadow-card {
-  box-shadow: var(--shadow-card) !important;
+  box-shadow: var(--shadow-card);
 }
 
 .shadow-elevated {
-  box-shadow: var(--shadow-elevated) !important;
+  box-shadow: var(--shadow-elevated);
 }
 
 /* ============================================

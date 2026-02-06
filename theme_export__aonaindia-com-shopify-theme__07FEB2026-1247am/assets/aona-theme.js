@@ -36,6 +36,7 @@
     initSearch();
     initWishlist();
     initQuickAdd();
+    initQuantityControls();
     initProductGrid();
     initFilters();
     initInfiniteScroll();
@@ -290,6 +291,37 @@
         e.stopPropagation();
         quickAddToCart(quickAddBtn);
       }
+    });
+  }
+
+  // ============================================
+  // Quantity Controls (Product Page)
+  // ============================================
+  function initQuantityControls() {
+    const quantityWrappers = document.querySelectorAll('.quantity-input');
+    if (!quantityWrappers.length) return;
+
+    quantityWrappers.forEach(wrapper => {
+      const input = wrapper.querySelector('.quantity-field');
+      const decrease = wrapper.querySelector('[data-quantity-decrease]');
+      const increase = wrapper.querySelector('[data-quantity-increase]');
+      if (!input) return;
+
+      const step = () => parseInt(input.getAttribute('step') || '1', 10);
+      const min = () => parseInt(input.getAttribute('min') || '1', 10);
+
+      decrease?.addEventListener('click', () => {
+        const value = parseInt(input.value || '1', 10);
+        const next = Math.max(min(), value - step());
+        input.value = next;
+        input.dispatchEvent(new Event('change', { bubbles: true }));
+      });
+
+      increase?.addEventListener('click', () => {
+        const value = parseInt(input.value || '1', 10);
+        input.value = value + step();
+        input.dispatchEvent(new Event('change', { bubbles: true }));
+      });
     });
   }
 

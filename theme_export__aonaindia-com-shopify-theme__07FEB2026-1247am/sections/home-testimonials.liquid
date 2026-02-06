@@ -1,0 +1,94 @@
+{% comment %}
+  Home Decor - Testimonials
+{% endcomment %}
+
+<section class="home-section testimonials">
+  <div class="home-section__header">
+    <h2>{{ section.settings.title }}</h2>
+    {% if section.settings.subtitle != blank %}
+      <p>{{ section.settings.subtitle }}</p>
+    {% endif %}
+  </div>
+
+  <div class="testimonial-grid">
+    {% for block in section.blocks %}
+      <div class="testimonial-card" {{ block.shopify_attributes }}>
+        <div class="testimonial-card__rating">
+          {% for i in (1..5) %}
+            <span class="{% if i <= block.settings.rating %}is-active{% endif %}">★</span>
+          {% endfor %}
+        </div>
+        <p class="testimonial-card__quote">“{{ block.settings.quote }}”</p>
+        <div class="testimonial-card__author">
+          <span>{{ block.settings.author }}</span>
+          <span class="testimonial-card__location">{{ block.settings.location }}</span>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Testimonials",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "Loved by Home Stylists"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "Subtitle",
+      "default": "Real stories from customers who bring Aona into their homes."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "testimonial",
+      "name": "Testimonial",
+      "settings": [
+        {
+          "type": "range",
+          "id": "rating",
+          "label": "Rating",
+          "min": 1,
+          "max": 5,
+          "step": 1,
+          "default": 5
+        },
+        {
+          "type": "text",
+          "id": "quote",
+          "label": "Quote",
+          "default": "The brass detailing instantly elevated our living room."
+        },
+        {
+          "type": "text",
+          "id": "author",
+          "label": "Author",
+          "default": "Ritika S."
+        },
+        {
+          "type": "text",
+          "id": "location",
+          "label": "Location",
+          "default": "Jaipur"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Testimonials",
+      "blocks": [
+        { "type": "testimonial" },
+        { "type": "testimonial", "settings": { "author": "Kunal P.", "location": "Mumbai" } },
+        { "type": "testimonial", "settings": { "author": "Megha T.", "location": "Delhi" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

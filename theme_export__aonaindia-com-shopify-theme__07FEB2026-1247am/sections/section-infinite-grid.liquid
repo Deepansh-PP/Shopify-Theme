@@ -77,7 +77,7 @@ document.addEventListener('DOMContentLoaded', function() {
             .then(data => {
                const parser = new DOMParser();
                const doc = parser.parseFromString(data, 'text/html');
-               const newProducts = doc.querySelectorAll('.product-card'); // Ensure product-card class exists in snippet
+               const newProducts = doc.querySelectorAll('.product-card, .crimson-card'); // Supports both card styles
                
                if(newProducts.length > 0) {
                   newProducts.forEach(p => grid.appendChild(p));

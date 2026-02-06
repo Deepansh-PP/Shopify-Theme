@@ -20,11 +20,9 @@
     <div class="featured-collection__carousel" data-auto-scroll>
       {% if collection.products.size > 0 %}
         {% for product in collection.products limit: 12 %}
-          {% for i in (1..3) %}
-            <div class="horizontal-item">
-              {% render 'card-product', product: product, show_rating: true, show_quick_add: false %}
-            </div>
-          {% endfor %}
+          <div class="horizontal-item">
+            {% render 'card-product', product: product, show_rating: true, show_quick_add: false %}
+          </div>
         {% endfor %}
       {% else %}
         {% comment %} Show placeholder products if collection is empty {% endcomment %}

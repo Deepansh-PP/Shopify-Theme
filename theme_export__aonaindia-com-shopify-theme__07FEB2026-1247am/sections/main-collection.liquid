@@ -21,46 +21,53 @@
     </div>
   </div>
 
+  {%- assign active_filters_count = 0 -%}
+  {%- for filter in collection.filters -%}
+    {%- assign active_filters_count = active_filters_count | plus: filter.active_values.size -%}
+  {%- endfor -%}
+
   <!-- Sticky Filter Bar -->
-  <div class="filter-bar--crimson" id="filterBar">
-    <!-- Sort Button -->
-    <button type="button" class="filter-bar__item filter-bar__item--sort" onclick="openSortPanel()">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-        <line x1="4" y1="6" x2="16" y2="6"/>
-        <line x1="4" y1="12" x2="12" y2="12"/>
-        <line x1="4" y1="18" x2="8" y2="18"/>
-        <path d="M16 12l4 4-4 4"/>
-      </svg>
-      <span>{{ 'collections.sorting.sort_by' | t | default: 'Sort' }}</span>
-    </button>
-    
-    <!-- Filter Button -->
-    <button type="button" class="filter-bar__item" onclick="openFilterPanel()">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-        <polygon points="22,3 2,3 10,12.46 10,19 14,21 14,12.46"/>
-      </svg>
-      <span>{{ 'collections.filtering.filter' | t | default: 'Filter' }}</span>
-      {%- assign active_filters_count = 0 -%}
-      {%- for filter in collection.filters -%}
-        {%- assign active_filters_count = active_filters_count | plus: filter.active_values.size -%}
-      {%- endfor -%}
-      {%- if active_filters_count > 0 -%}
-        <span class="filter-bar__count">{{ active_filters_count }}</span>
+  {%- if section.settings.enable_sorting or section.settings.enable_filtering -%}
+    <div class="filter-bar--crimson" id="filterBar">
+      {%- if section.settings.enable_sorting -%}
+        <!-- Sort Button -->
+        <button type="button" class="filter-bar__item filter-bar__item--sort" onclick="openSortPanel()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="4" y1="6" x2="16" y2="6"/>
+            <line x1="4" y1="12" x2="12" y2="12"/>
+            <line x1="4" y1="18" x2="8" y2="18"/>
+            <path d="M16 12l4 4-4 4"/>
+          </svg>
+          <span>{{ 'collections.sorting.sort_by' | t | default: 'Sort' }}</span>
+        </button>
       {%- endif -%}
-    </button>
-    
-    <!-- Quick Category Pills -->
-    <div class="filter-bar__categories">
-      <button type="button" class="filter-bar__category" data-category="brass">Brass</button>
-      <button type="button" class="filter-bar__category" data-category="resin">Resin</button>
-      <button type="button" class="filter-bar__category" data-category="copper">Copper</button>
-      <button type="button" class="filter-bar__category" data-category="wall-art">Wall Art</button>
-      <button type="button" class="filter-bar__category" data-category="statues">Statues</button>
+
+      {%- if section.settings.enable_filtering -%}
+        <!-- Filter Button -->
+        <button type="button" class="filter-bar__item" onclick="openFilterPanel()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polygon points="22,3 2,3 10,12.46 10,19 14,21 14,12.46"/>
+          </svg>
+          <span>{{ 'collections.filtering.filter' | t | default: 'Filter' }}</span>
+          {%- if active_filters_count > 0 -%}
+            <span class="filter-bar__count">{{ active_filters_count }}</span>
+          {%- endif -%}
+        </button>
+      {%- endif -%}
+
+      <!-- Quick Category Pills -->
+      <div class="filter-bar__categories">
+        <button type="button" class="filter-bar__category" data-category="brass">Brass</button>
+        <button type="button" class="filter-bar__category" data-category="resin">Resin</button>
+        <button type="button" class="filter-bar__category" data-category="copper">Copper</button>
+        <button type="button" class="filter-bar__category" data-category="wall-art">Wall Art</button>
+        <button type="button" class="filter-bar__category" data-category="statues">Statues</button>
+      </div>
     </div>
-  </div>
+  {%- endif -%}
 
   <!-- Active Filters -->
-  {%- if active_filters_count > 0 -%}
+  {%- if section.settings.enable_filtering and active_filters_count > 0 -%}
     <div class="active-filters">
       {%- for filter in collection.filters -%}
         {%- for value in filter.active_values -%}
@@ -80,10 +87,10 @@
   {%- endif -%}
 
   <!-- Product Grid -->
-  {%- paginate collection.products by 12 -%}
-    <div class="product-grid--crimson" id="productGrid">
+  {%- paginate collection.products by section.settings.products_per_page -%}
+    <div class="product-grid--crimson" id="productGrid" data-page="{{ paginate.current_page }}" data-total-pages="{{ paginate.pages }}">
       {%- for product in collection.products -%}
-        {% render 'crimson-card', product: product, card_index: forloop.index %}
+        {% render 'crimson-card', product: product, card_index: forloop.index, show_vendor: section.settings.show_vendor, show_rating: section.settings.show_rating, show_quick_add: section.settings.show_quick_add %}
       {%- else -%}
         <!-- No Products Found -->
         <div class="no-results--crimson" style="grid-column: 1 / -1;">
@@ -117,6 +124,8 @@
             class="load-more__btn" 
             id="loadMoreBtn"
             data-next-url="{{ paginate.next.url }}"
+            data-collection="{{ collection.handle }}"
+            data-products-per-page="{{ section.settings.products_per_page }}"
           >
             <span class="load-more__text">{{ 'collections.pagination.load_more' | t | default: 'Load More Products' }}</span>
             <span class="load-more__spinner" style="display: none;"></span>
@@ -129,7 +138,8 @@
   {%- endpaginate -%}
 
   <!-- Sort Panel (Slide-out) -->
-  <div class="sort-panel" id="sortPanel">
+  {%- if section.settings.enable_sorting -%}
+    <div class="sort-panel" id="sortPanel">
     <div class="sort-panel__overlay" onclick="closeSortPanel()"></div>
     <div class="sort-panel__content">
       <div class="sort-panel__header">
@@ -173,10 +183,13 @@
         {%- endfor -%}
       </div>
     </div>
+    </div>
   </div>
+  {%- endif -%}
 
   <!-- Filter Panel (Slide-out) -->
-  <div class="filter-panel" id="filterPanel">
+  {%- if section.settings.enable_filtering -%}
+    <div class="filter-panel" id="filterPanel">
     <div class="filter-panel__overlay" onclick="closeFilterPanel()"></div>
     <div class="filter-panel__content">
       <div class="filter-panel__header">
@@ -263,7 +276,9 @@
         </button>
       </div>
     </div>
+    </div>
   </div>
+  {%- endif -%}
 </div>
 
 <style>
